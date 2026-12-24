@@ -12,10 +12,12 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive
+        run: |
+          curl --fail --show-error --silent --location --retry 3 \
+            --output /tmp/fancy-graph-source.tar.gz \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}"
+          tar -xzf /tmp/fancy-graph-source.tar.gz --strip-components=1
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
